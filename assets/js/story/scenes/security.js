@@ -64,7 +64,7 @@ SceneDirector.register('security', function(container, manifest, reduced) {
     root.appendChild(n.transit);
 
     // The same record, as each person sees it
-    n.mxLabel = root.appendChild(S.el('div', 'ts-label ts-hide', X.seeLabel, { left: 16, top: MX.label, width: 600 }));
+    n.mxLabel = root.appendChild(S.el('div', 'ts-label ts-rule ts-hide', X.seeLabel, { left: 16, top: MX.label, width: 1008 }));
     n.rec = S.el('div', 'ts-obj ts-c-neutral sc-rec ts-hide', null, { left: MX.fx, top: MX.head, width: MX.fw, height: MX.headH });
     n.rec.appendChild(S.icon('ti-building', 'sc-rec-i'));
     n.rec.appendChild(S.el('span', null, X.record));
@@ -112,7 +112,7 @@ SceneDirector.register('security', function(container, manifest, reduced) {
     });
 
     // Record tracking: the trail of this one request
-    n.trkLabel = root.appendChild(S.el('div', 'ts-label ts-ink ts-c-human ts-hide', X.tracking.label, { left: 16, top: TRK.label, width: 1008 }));
+    n.trkLabel = root.appendChild(S.el('div', 'ts-label ts-rule ts-ink ts-c-human ts-hide', X.tracking.label, { left: 16, top: TRK.label, width: 1008 }));
     var ew = (1008 - (X.tracking.events.length - 1) * 8) / X.tracking.events.length;
     n.events = X.tracking.events.map(function(e, i) {
       var b = S.el('div', 'ts-obj ts-c-human ts-soft sc-evt ts-hide ts-left', null, { left: 16 + i * (ew + 8), top: TRK.y, width: ew, height: TRK.h });

@@ -25,6 +25,9 @@ const JARGON = ['agentic', 'multi-agent', 'slm', 'knowledge graph', 'semantic la
   'model gateway', 'autonomous', 'llm', 'rag', 'copilot'];
 const CLAIMS = ['fully autonomous', 'replaces all systems', 'all nfr processes', 'zero human effort', 'instant deployment',
   'regulator-ready', 'guaranteed compliance', 'any agent in one sentence', 'skills built in a sentence', 'one team owns the whole loop']; // lint-ok: phrases the deck avoids
+// Softened in the claims audit (docs/CLAIMS_AUDIT.md): they do not return to the core screens
+const AUDITED = ['trains no model', 'no shared account', 'secured end to end', 'proof behind every', 'proven in operation', 'controls proven',
+  'accountable to the coo', 'every source integrated', 'no number is guessed', 'on day one', 'the same day', 'most banks', 'miss change']; // lint-ok: audited claims
 // Agreed floor for rendered canvas text (canvas px x fit scale)
 const MIN_TEXT_PX = { '1920x1080': 11, '1600x900': 11, '1440x900': 11, '1366x768': 10, '1366x650': 9.4, '1280x720': 10, '1024x768': 9.5 };
 
@@ -99,7 +102,7 @@ test.describe('Scene contract', () => {
 
   test('manifest titles match the screen titles, within word limits', async ({ page }) => {
     const m = JSON.parse(read('assets/data/story-manifest.json'));
-    expect(m.version).toBe('47');
+    expect(m.version).toBe('48');
     expect(m.screens.filter((s) => s.route === 'core').map((s) => s.id)).toEqual(CORE);
     await open(page);
     for (const s of m.screens) {
@@ -357,7 +360,7 @@ test.describe('Chapter dividers', () => {
   test('four chapters, each opened by a divider that is not counted as a screen', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await open(page);
-    const r = await page.evaluate(() => [...document.querySelectorAll('section[data-route="divider"]')].map((d) => ({ id: d.id, chapter: d.dataset.chapterId,
+    const r = await page.evaluate(() => [...document.querySelectorAll('section[data-route="divider"]:not([data-kind="appendix-divider"])')].map((d) => ({ id: d.id, chapter: d.dataset.chapterId,
       title: d.querySelector('.divider-title').textContent, question: d.querySelector('.divider-question').textContent,
       screens: [...d.querySelectorAll('[data-divider-screens] a')].map((a) => a.dataset.n + ' ' + a.getAttribute('href')) })));
     expect(r.map((d) => d.id)).toEqual(['ch-problem', 'ch-answer', 'ch-workspace', 'ch-next']);
@@ -372,6 +375,37 @@ test.describe('Chapter dividers', () => {
     await expect(page.locator('#ch-answer .divider-pair')).toHaveCount(3);
     // Dividers are not screens: the counter counts the twelve screens
     await expect(page.locator('#counter')).toHaveText('1 / 12');
+  });
+
+  test('the appendix opens with its own divider: four doors, one per domain, outside the story count', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page);
+    const d = require(path.join(ROOT, 'assets/data/appendix-modules.js'));
+    const r = await page.evaluate(() => { const s = document.getElementById('ch-appendix');
+      return { chapter: s.dataset.chapterId, next: s.nextElementSibling && s.nextElementSibling.id, prev: s.previousElementSibling && s.previousElementSibling.id,
+        doors: [...s.querySelectorAll('.divider-door')].map((b) => [b.dataset.apxLink, b.querySelector('.dd-key').textContent, b.querySelector('.dd-x').textContent]) }; });
+    expect(r.chapter).toBe('reference');
+    expect(r.next).toBe('appendix');
+    // Each door opens its domain's first page and names the range it covers
+    expect(r.doors.map((x) => x[0])).toEqual(d.modules.map((m) => m.pages[0].id));
+    expect(r.doors.map((x) => x[1])).toEqual(d.modules.map((m) => m.key));
+    r.doors.forEach((x, i) => { const m = d.modules[i]; expect(x[2]).toContain(m.pages[0].code + ' to ' + m.pages[m.pages.length - 1].code); });
+    // Space after the last story screen reaches the appendix divider, then the index
+    await enter(page, 'next-decision');
+    await page.keyboard.press('Space');
+    await page.waitForFunction(() => sections[current].id === 'ch-appendix', null, { timeout: 4000 });
+    await expect(page.locator('#counter')).toHaveText('Appendix');
+    await page.keyboard.press('Space');
+    await page.waitForFunction(() => sections[current].id === 'appendix', null, { timeout: 4000 });
+    // A door opens its domain; Escape on the divider returns to the story
+    await page.evaluate(() => document.getElementById('ch-appendix').scrollIntoView({ behavior: 'instant' }));
+    await page.waitForFunction(() => sections[current].id === 'ch-appendix', null, { timeout: 4000 });
+    await page.locator('#ch-appendix .divider-door').nth(1).click();
+    await page.waitForFunction((id) => sections[current].id === id, d.modules[1].pages[0].id, { timeout: 4000 });
+    await page.evaluate(() => document.getElementById('ch-appendix').scrollIntoView({ behavior: 'instant' }));
+    await page.waitForFunction(() => sections[current].id === 'ch-appendix', null, { timeout: 4000 });
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => sections[current].dataset.route === 'core', null, { timeout: 4000 });
   });
 
   test('Space passes through each divider in story order', async ({ page }) => {
@@ -389,7 +423,7 @@ test.describe('Chapter dividers', () => {
       await page.setViewportSize({ width: w, height: h });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await open(page);
-      for (const id of ['ch-problem', 'ch-answer', 'ch-workspace', 'ch-next']) {
+      for (const id of ['ch-problem', 'ch-answer', 'ch-workspace', 'ch-next', 'ch-appendix']) {
         await page.evaluate((sid) => document.getElementById(sid).scrollIntoView({ behavior: 'instant' }), id);
         await page.waitForFunction((sid) => sections[current].id === sid, id, { timeout: 4000 });
         const r = await page.evaluate((sid) => {
@@ -604,6 +638,30 @@ test.describe('Static fallbacks', () => {
   });
 });
 
+// ── THIN BLOCK DIVIDERS ──
+test.describe('Thin block dividers', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('band labels carry a hairline to the end of their row; thin rules split the engine regions', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page);
+    const want = { 'assistance-here': 1, 'chain-drift': 1, security: 2, 'six-months': 2 };
+    for (const [id, count] of Object.entries(want)) {
+      await enter(page, id);
+      const r = await page.evaluate((sid) => [...document.querySelectorAll('#' + sid + ' .ts-label.ts-rule')].map((e) => {
+        const line = getComputedStyle(e, '::after');
+        return { w: parseFloat(line.width), h: line.height, fits: e.scrollWidth <= e.clientWidth + 1, on: getComputedStyle(e).opacity };
+      }), id);
+      expect(r.length, id).toBe(count);
+      r.forEach((x) => { expect(x.h, id).toBe('1px'); expect(x.w, id + ' hairline').toBeGreaterThan(24); expect(x.fits, id + ' label fits').toBe(true); expect(x.on, id).toBe('1'); });
+    }
+    await enter(page, 'engine-run');
+    const v = await page.evaluate(() => [...document.querySelectorAll('#engine-run .en-vrule')].map((e) => Math.round(e.getBoundingClientRect().height)));
+    expect(v.length).toBe(2);
+    v.forEach((h) => expect(h).toBeGreaterThan(100));
+  });
+});
+
 // ── COPY AND CLAIMS ──
 test.describe('Copy and claims', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
@@ -620,6 +678,7 @@ test.describe('Copy and claims', () => {
       // Screen 05 names the knowledge graph at the owner's request, next to a plain step label
       JARGON.filter((j) => !(id === 'engine-run' && j === 'knowledge graph')).forEach((j) => expect(new RegExp('\\b' + j + '\\b').test(lower), id + ' uses "' + j + '"').toBe(false));
       CLAIMS.forEach((c) => expect(lower.includes(c), id + ' claims "' + c + '"').toBe(false));
+      AUDITED.forEach((c) => expect(lower.includes(c), id + ' brings back the audited claim "' + c + '"').toBe(false));
       expect(/\bad-hoc\b|\badhoc\b|paralel|parallell/.test(lower), id + ' misspells ad hoc or parallel').toBe(false);
     }
   });

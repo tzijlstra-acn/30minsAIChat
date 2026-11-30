@@ -105,7 +105,7 @@
         { id: 'grc', label: 'GRC assistant', icon: 'ti-shield-check', sees: 'The GRC records', covers: 'controls' },
         { id: 'chat', label: 'Chat assistant', icon: 'ti-message-circle', sees: 'What you paste or upload', covers: null }
       ],
-      person: 'The professional joins the other five by hand, for every question.',
+      person: 'The professional joins the other five by hand, each time.',
       // Red marks what no assistant sees. The two bars count it: what standalone AI sees,
       // and what the answer needs, the 360 view NFR Workspace brings together.
       legend: { seen: 'Seen by one assistant', missing: 'Missing: no assistant sees it' },
@@ -115,7 +115,7 @@
         standalone: { label: 'Standalone AI', value: '{n} of {t}. The other {m} are joined by hand.' },
         workspace: { label: 'NFR Workspace', value: "{t} of {t}. The 360 view, within the user's access." }
       },
-      note: ['Each assistant helps with its own slice.', "NFR Workspace brings every system's content into one picture, within the user's permissions."]
+      note: ['Each assistant helps with its own slice.', "NFR Workspace brings the systems' content into one picture, within the user's permissions."]
     },
 
     // ── 04 The point: a supplier changes, and the records do not ──
@@ -345,7 +345,7 @@
             notShown: 'Other units and contracts',
             may: 'Upload evidence and attest' } }
       ],
-      line: ['The AI sees only what the person asking may see.', 'Each system checks access before anything reaches the AI.']
+      line: ['The AI sees only what the person asking may see.', 'Access checked per system before anything reaches the AI.']
     },
 
     // ── 06 The point: four ways of working, told apart by one supplier example each ──
@@ -393,9 +393,9 @@
       trustLabel: 'Why to trust it',
       agents: [
         { id: 'retrieval', label: 'Retrieval agent', icon: 'ti-search', tone: 'data', does: 'Finds and summarises information',
-          demo: 'Found 15 evidence items in six registers', trust: 'Every claim cites its source and date', hands: '15 items, each with its source' },
+          demo: 'Found 15 evidence items in six registers', trust: 'Claims cite their source and date', hands: '15 items, each with its source' },
         { id: 'process', label: 'Process agent', icon: 'ti-route', tone: 'data', does: 'Runs a defined workflow, with little or no judgement',
-          demo: 'Ran the approved method: 3 of 11 deteriorating', trust: 'The same approved steps; no number is guessed', hands: '3 services over the threshold' },
+          demo: 'Ran the approved method: 3 of 11 deteriorating', trust: 'The same approved steps; rules set the numbers', hands: '3 services over the threshold' },
         { id: 'policy', label: 'Policy agent', icon: 'ti-scale', tone: 'ai', does: 'Applies rules to unclear cases and makes bounded judgements',
           demo: 'Judged the change material; drafted a request', trust: 'Shows the rule and the threshold it applied', hands: 'A material change, with the rule' },
         { id: 'principal', label: 'Principal agent', icon: 'ti-compass', tone: 'human', does: 'Weighs broader objectives and trade-offs, such as keeping an important supplier',
@@ -415,27 +415,27 @@
       { id: 'work', label: 'Work & roles', icon: 'ti-users',
         today: 'Each person uses AI in their own way',
         first: 'One role works from a prepared queue',
-        scale: 'Every NFR role works the same way' },
+        scale: 'NFR roles share one way of working' },
       { id: 'process', label: 'Process & controls', icon: 'ti-route',
         today: 'AI helps one step; handoffs stay manual',
         first: 'One process with evidence, gates and approval',
-        scale: 'Proven methods reused across processes' },
+        scale: 'Tested methods reused across processes' },
       { id: 'platform', label: 'Data & platform', icon: 'ti-database',
-        today: 'Each pilot copies its own data',
+        today: 'Pilots often copy their own data',
         first: 'Approved connections to the systems it needs',
         scale: 'One connected core for every role' }
     ],
     // 07: today's pilots on the left; on the right the Workspace, set up once with a first
     // team in six months, then one team at a time on the same core, run in-house or managed.
     grow: {
-      todayLabel: 'Today: how most banks start with AI',
-      todayResult: 'Pilots that do not scale, share or prove control',
+      todayLabel: 'Today: how many banks start with AI',
+      todayResult: 'Pilots that struggle to scale, share or prove control',
       label: 'With NFR Workspace: set up once, grow by module',
       modules: [
         { when: 'Months 0 to 6', label: 'Third-party risk team', tone: 'ai', icon: 'ti-briefcase',
           steps: ['Define the role, cases and gates', 'Build and test on your records', 'Operate live and measure'], get: 'One live process, measured' },
         { when: 'Next', label: 'Operational risk partners', tone: 'data', icon: 'ti-shield-check',
-          steps: ['Self-assessments and reassessment', 'Reuses the core and the methods'], get: 'Goes live faster, on what is reused' },
+          steps: ['Self-assessments and reassessment', 'Reuses the core and the methods'], get: 'Can go live faster, on what is reused' },
         { when: 'Then', label: 'Further teams', tone: 'proof', icon: 'ti-users-group',
           steps: ['Control assurance', 'Incidents and resilience', 'Regulatory change'], get: 'One team at a time' }
       ],
@@ -458,7 +458,7 @@
       steps: [
         { k: '1 · Connected', sub: 'From your identity system' },
         { k: '2 · Smart profile', sub: 'The role template, scoped by HR' },
-        { k: '3 · Their screen, day one', sub: 'Already shaped for the role' }
+        { k: '3 · Their screen, at sign-in', sub: 'Already shaped for the role' }
       ],
       joins: '{name} joins',
       idm: [
@@ -482,7 +482,7 @@
       todayLabel: 'Today',
       inViewLabel: 'In view',
       lockedLabel: 'Not in this role',
-      lifecycle: { label: 'Then it follows HR', items: [['Joins', 'Ready the same day'], ['Moves', 'The screen follows the role'], ['Leaves', 'Access ends at the source']] },
+      lifecycle: { label: 'Then it follows HR', items: [['Joins', 'Ready at sign-in'], ['Moves', 'The screen follows the role'], ['Leaves', 'Access ends at the source']] },
       order: ['tprm', 'head', 'orm', 'owner'],
       templates: [
         { id: 'tprm', role: 'Third-party risk manager', icon: 'ti-briefcase', count: 40, person: { name: 'Maya', initials: 'MR' },
@@ -522,10 +522,10 @@
       transit: 'Encrypted in transit',
       stages: [
         { id: 'signin', label: 'Sign in', icon: 'ti-fingerprint', items: ['Single sign-on, two factors', 'One session, one person'] },
-        { id: 'ask', label: 'Ask', icon: 'ti-id-badge-2', items: ["Carries the person's profile", 'No shared account reads data'] },
-        { id: 'retrieve', label: 'Retrieve', icon: 'ti-database', items: ['Each system checks access', 'Only permitted fields leave it'] },
-        { id: 'process', label: 'Process', icon: 'ti-cpu', items: ['In your approved environment', 'Masked first; trains no model'] },
-        { id: 'answer', label: 'Answer', icon: 'ti-eye-check', items: ['Filtered for the person', 'Every claim cites its source'] },
+        { id: 'ask', label: 'Ask', icon: 'ti-id-badge-2', items: ["Carries the person's profile", "Reads with the person's rights"] },
+        { id: 'retrieve', label: 'Retrieve', icon: 'ti-database', items: ['Access checked per system', 'Only permitted fields pass'] },
+        { id: 'process', label: 'Process', icon: 'ti-cpu', items: ['In your approved environment', 'Masked before the AI sees it'] },
+        { id: 'answer', label: 'Answer', icon: 'ti-eye-check', items: ['Filtered for the person', 'Claims cite their source'] },
         { id: 'keep', label: 'Keep', icon: 'ti-archive', items: ['Encrypted and versioned', 'Writes only once approved'] }
       ],
       seeLabel: 'The same supplier record, as each person sees it',
@@ -578,7 +578,7 @@
     team: {
       oursLabel: 'Our nimble team, inside your bank',
       ours: [
-        { role: 'Engagement lead', icon: 'ti-user-star', text: 'Accountable to the COO for the outcome' },
+        { role: 'Engagement lead', icon: 'ti-user-star', text: 'Single point of contact for the COO' },
         { role: 'NFR domain expert', icon: 'ti-briefcase', text: 'Third-party risk, method and controls' },
         { role: 'Process and value lead', icon: 'ti-chart-bar', text: 'Baseline, measures and the value case' },
         { role: 'Data and AI engineers', icon: 'ti-cpu', text: 'Connectors, methods and agents' },
@@ -594,9 +594,9 @@
       phases: [
         { when: 'Weeks 1 to 5', label: 'Qualify', tone: 'neutral', items: ['Agree the question and the measures', 'Baseline on your own cases', 'First findings on your data'], gate: 'Gate: Go, on the findings' },
         { when: 'Months 2 and 3', label: 'Build and test', tone: 'ai', items: ['Role screens and profiles', 'Systems connected, read only first', 'Agents tested on your records'], gate: 'Your team tests every step' },
-        { when: 'Months 4 to 6', label: 'Run live', tone: 'proof', items: ['Your team works in the Workspace', 'Measured against the baseline', 'Controls proven in operation'], gate: 'Gate: Scale, then the decision' }
+        { when: 'Months 4 to 6', label: 'Run live', tone: 'proof', items: ['Your team works in the Workspace', 'Measured against the baseline', 'Controls tested in operation'], gate: 'Gate: Scale, then the decision' }
       ],
-      getLabel: 'What the COO and the business owner get',
+      getLabel: 'What the six months aim to deliver',
       get: ['One live process, run by your own team', 'Value measured against your baseline', 'Your people trained to run it', 'The evidence for the next decision']
     },
 
@@ -606,7 +606,7 @@
     // in-house maintenance. No commercial terms here: they are agreed separately.
     decide: {
       evidenceLabel: 'At month six, on the evidence',
-      evidence: ['Measures met', 'Controls proven live', 'Your team using it daily'],
+      evidence: ['Measures met', 'Controls tested live', 'Your team using it daily'],
       expand: { k: '1', label: 'Expand to more NFR teams and tasks', icon: 'ti-users-group', items: [
           ['Operational risk partners', 'Challenge self-assessments'],
           ['Control assurance', 'Test evidence at scale'],

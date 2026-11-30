@@ -68,7 +68,7 @@ SceneDirector.register('chain-drift', function(container, manifest, reduced) {
     });
 
     // When the bank finds out
-    n.tlTitle = root.appendChild(S.el('div', 'ts-label ts-hide', T.label, { left: 16, top: TL.title, width: 600 }));
+    n.tlTitle = root.appendChild(S.el('div', 'ts-label ts-rule ts-hide', T.label, { left: 16, top: TL.title, width: 1008 }));
     T.events.forEach(function(e) {
       var x = dayX(e[0]);
       var right = x > TL.x + TL.w * 0.6;

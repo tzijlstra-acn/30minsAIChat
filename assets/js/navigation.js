@@ -31,7 +31,8 @@ function buildNav(){
 // Divider screen lists and the landing's chapter route are read from the DOM, so a
 // renamed or moved screen updates everywhere it is listed.
 function chapterDividers(){
-  return sections.filter(function(s){return s.dataset.route==='divider';});
+  // The story's chapter dividers; the appendix divider opens the reference part, not a chapter
+  return sections.filter(function(s){return s.dataset.route==='divider'&&s.dataset.chapterId!=='reference';});
 }
 
 function buildDividers(){

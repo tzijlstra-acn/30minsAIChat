@@ -910,6 +910,11 @@
     document.querySelectorAll('section[data-apx-page]').forEach(renderPage);
     var idx = document.getElementById('appendix');
     if (idx) renderIndex(idx);
+    // The appendix divider names each domain's range from the data, so an edition with more pages says so
+    document.querySelectorAll('.divider-door[data-apx-link]').forEach(function(b) {
+      var hit = findPage(b.dataset.apxLink), r = b.querySelector('[data-apx-range]');
+      if (hit && r) r.textContent = hit.module.pages[0].code + ' to ' + hit.module.pages[hit.module.pages.length - 1].code;
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 

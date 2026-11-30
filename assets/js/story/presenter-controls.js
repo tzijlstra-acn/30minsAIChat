@@ -23,7 +23,7 @@
     'cover': 'cover', 'work-arrives': 'work-arrives', 'chain-drift': 'chain-drift', 'assistance-here': 'assistance',
     'engine-run': 'engine', 'four-ways': 'four-ways', 'three-layers': 'three-layers', 'profiles-access': 'profiles', 'security': 'security',
     'six-months': 'six-months', 'next-decision': 'decision',
-    'ch-problem': 'chapter', 'ch-answer': 'chapter', 'ch-workspace': 'chapter', 'ch-next': 'chapter'
+    'ch-problem': 'chapter', 'ch-answer': 'chapter', 'ch-workspace': 'chapter', 'ch-next': 'chapter', 'ch-appendix': 'appendix'
   };
 
   // ── The experience state model: every state the deck can be in, in route order ──
@@ -231,7 +231,7 @@
       if (window.SceneDirector && SceneDirector.key('Escape')) { e.preventDefault(); return true; }
       // One level up: a question page goes to the index, the index to the story
       if (isApxPage(sec)) { e.preventDefault(); if (window.AppendixNav) AppendixNav.index(); return true; }
-      if (sec && sec.id === 'appendix') { e.preventDefault(); returnToStory(); return true; }
+      if (sec && (sec.id === 'appendix' || sec.id === 'ch-appendix')) { e.preventDefault(); returnToStory(); return true; }
       if (isReference(sec)) { e.preventDefault(); if (window.AppendixNav) AppendixNav.index(); return true; }
       return false;
     }
@@ -257,7 +257,7 @@
       var b = e.target.closest && e.target.closest('button');
       if (!b) return;
       if (b.closest('.nav') || b.classList.contains('apx-btn') || b.classList.contains('apx-tab') || b.classList.contains('apx-mod-chip') || b.classList.contains('apx-door-head')
-        || b.classList.contains('ew-open') || b.classList.contains('ew-fallback') || b.classList.contains('lf-tab') || b.classList.contains('en-run') || b.classList.contains('pa-person') || b.classList.contains('pa-tpl') || b.classList.contains('ts-apx-link') || b.classList.contains('landing-chapter')) b.blur();
+        || b.classList.contains('ew-open') || b.classList.contains('ew-fallback') || b.classList.contains('lf-tab') || b.classList.contains('en-run') || b.classList.contains('pa-person') || b.classList.contains('pa-tpl') || b.classList.contains('ts-apx-link') || b.classList.contains('landing-chapter') || b.classList.contains('divider-door')) b.blur();
     }, true);
     syncSafeButton();
   }

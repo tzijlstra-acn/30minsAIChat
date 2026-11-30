@@ -117,7 +117,7 @@ SceneDirector.register('assistance-here', function(container, manifest, reduced)
     });
 
     // The context the answer needs: what standalone AI sees, and the 360 view
-    n.ctxLabel = S.el('div', 'ts-label ts-hide', A.context.label, { left: 16, top: CTX.y, width: 600 });
+    n.ctxLabel = S.el('div', 'ts-label ts-rule ts-hide', A.context.label, { left: 16, top: CTX.y, width: 1008 });
     root.appendChild(n.ctxLabel);
     var y1 = CTX.y + 20, y2 = y1 + CTX.bar + CTX.gap;
     n.barA = bar(y1, A.context.standalone, function(nd) { return seenBy(nd.id) ? 'is-seen' : 'is-missing'; });

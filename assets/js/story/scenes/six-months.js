@@ -55,7 +55,7 @@ SceneDirector.register('six-months', function(container, manifest, reduced) {
     root.appendChild(n.yoursBox);
 
     // The first six months
-    n.phLabel = root.appendChild(S.el('div', 'ts-label ts-hide', T.phasesLabel, { left: 16, top: PH.label, width: 600 }));
+    n.phLabel = root.appendChild(S.el('div', 'ts-label ts-rule ts-hide', T.phasesLabel, { left: 16, top: PH.label, width: 1008 }));
     T.phases.forEach(function(ph, i) {
       var b = S.el('div', 'ts-obj ts-c-' + ph.tone + ' ts-soft sm-phase ts-hide ts-up', null, { left: phX(i), top: PH.y, width: PH.w, height: PH.h });
       b.appendChild(S.el('div', 'sm-when ts-ink', ph.when));
@@ -78,7 +78,7 @@ SceneDirector.register('six-months', function(container, manifest, reduced) {
     });
 
     // What they get
-    n.getLabel = root.appendChild(S.el('div', 'ts-label ts-hide', T.getLabel, { left: 16, top: GET.label, width: 600 }));
+    n.getLabel = root.appendChild(S.el('div', 'ts-label ts-rule ts-hide', T.getLabel, { left: 16, top: GET.label, width: 1008 }));
     T.get.forEach(function(t, i) {
       var b = S.el('div', 'ts-obj ts-c-proof sm-get ts-hide ts-up', null, { left: 16 + i * GET.step, top: GET.y, width: GET.w, height: GET.h });
       b.appendChild(S.icon('ti-circle-check', 'sm-get-i'));

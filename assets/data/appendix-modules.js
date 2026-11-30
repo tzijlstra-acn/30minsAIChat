@@ -231,7 +231,7 @@
             ] },
           detail: [
             { title: 'Scoring dimensions', items: ['Case volume', 'Human effort', 'Evidence burden', 'Frequency of change', 'Control or regulatory significance', 'Source-data accessibility', 'Decision standardisation', 'Write-back complexity', 'Named business owner', 'Measurable baseline'] },
-            { title: 'The questions risk functions bring', items: ['Show we meet a control framework, such as SOC 2', 'Review a control inventory before it moves to a new GRC platform', 'Reduce the control inventory by about a third', 'Understand what a new regulation adds to existing local requirements', 'Answer repeated control questionnaires from external parties', 'Make scenario analysis more meaningful', 'Show that key controls operate, not only that they are documented', 'Automate RCSA to meet a regulatory requirement', 'Improve control design'] }
+            { title: 'The questions risk functions bring', items: ['Show we meet a control framework, such as SOC 2', 'Review a control inventory before it moves to a new GRC platform', 'Reduce the size of the control inventory', 'Understand what a new regulation adds to existing local requirements', 'Answer repeated control questionnaires from external parties', 'Make scenario analysis more meaningful', 'Show that key controls operate, not only that they are documented', 'Automate RCSA to meet a regulatory requirement', 'Improve control design'] }
           ],
           implication: 'Pick the first process from the top right: real value, a clear authority boundary and a measurable baseline.' },
 
@@ -280,7 +280,7 @@
           detail: [
             { title: 'Outputs', items: ['Current-state architecture and process map', 'Target role and decision', 'Source and entitlement map', 'Method fit-gap', 'First statistics or findings', 'Risk and control boundary', 'Value baseline', 'Six-month roadmap to a live process'] }
           ],
-          implication: 'Five weeks proves fit and value before the operating model is built.' },
+          implication: 'Five weeks tests fit and value before the operating model is built.' },
 
         { id: 'appendix-s2', code: 'S2', kind: 'delivery', status: 'concept',
           title: 'What happens in the six months live?',
@@ -289,13 +289,13 @@
             heads: ['Months 0 to 2', 'Months 2 to 4', 'Months 4 to 6'],
             lanes: [
               { label: 'Work & roles', steps: ['Role, decisions and authority', 'Test the journey and handoffs', 'Embed and measure adoption'] },
-              { label: 'Process & controls', steps: ['Case map, evidence and gates', 'Automate bounded steps', 'Operate and prove control'] },
+              { label: 'Process & controls', steps: ['Case map, evidence and gates', 'Automate bounded steps', 'Operate and evidence control'] },
               { label: 'Data & platform', steps: ['Sources, access and the approved path', 'Integrations, methods and audit', 'Harden, monitor and reuse'] }
             ],
             gatesTitle: 'Gates', gates: ['Process and data viability', 'Output quality', 'Control readiness', 'Live or representative proof'],
             entryTitle: 'Entry conditions', entry: ['A qualified journey', 'Named business and process owner', 'Representative cases and source access', 'Approved platform route', 'Agreed AI, rules and human boundary', 'Agreed proof thresholds'] },
           detail: [],
-          implication: 'Six months proves one live process, not an enterprise platform.' },
+          implication: 'Six months aims at one live process, not an enterprise platform.' },
 
         { id: 'appendix-s3', code: 'S3', kind: 'delivery', status: 'target',
           title: 'What is reusable, and what is journey-specific?',

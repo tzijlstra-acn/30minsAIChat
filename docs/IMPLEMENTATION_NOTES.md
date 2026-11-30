@@ -289,3 +289,11 @@ From the owner's review: no core screen after Enter NFR Workspace; the screens a
 |---|---|
 | 05 | `role-views` retired; new `engine-run` (data `engine`): Maya types the question, presses Run, the engine flips out and runs seven steps (understand, check access, read with records counted, connect, calculate, explain with citations, record), then the answer lands on the screen. Run again replays it; Space finishes, then moves on. `roles` data stays (screen 07 templates check against it) |
 | 06 | The four agents work hand in hand: arrows between the cards, and each card says what it hands on (`ways.agents[].hands`), the last to the person who decides |
+
+## 23. v22 and v23 changes (the appendix divider, the claims audit, thin block dividers; release v48)
+
+| Change | Detail |
+|---|---|
+| Appendix divider | New `ch-appendix` before the index (`data-route="divider"`, `data-kind="appendix-divider"`, chapter id `reference`): four doors, one per domain, each opening its first page; the door ranges come from `NFR_APPENDIX` at runtime, so the internal edition shows its extra pages. Not a story chapter: `chapterDividers()` skips it, the counter says Appendix, Escape returns to the story |
+| Claims audit | Over-strong lines softened on the core, in four appendix pages and in the guide; the record is `docs/CLAIMS_AUDIT.md`. The softened phrases are pinned in the `AUDITED` list in `tests/workspace-story.spec.js` |
+| Thin block dividers | `.ts-label.ts-rule`: a band label with a hairline to the end of its row, on 03 (context), 04 (timeline), 08 (record views, record trail) and 11 (six months, what it aims to deliver). On 05, `.en-vrule` thin rules split the engine's three regions |

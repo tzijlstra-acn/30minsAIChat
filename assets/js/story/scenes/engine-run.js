@@ -88,6 +88,10 @@ SceneDirector.register('engine-run', function(container, manifest, reduced) {
     });
 
     // 1 to 3: the integrated data
+    // Thin rules between the three regions: integrated data, connected, worked out
+    [(R1.x + R1.w + R2.x) / 2, (R2.x + R2.w + R3.x) / 2].forEach(function(x) {
+      n.engine.appendChild(S.el('div', 'en-vrule', null, { left: x, top: REG.y + 2, width: 1, height: 234 }));
+    });
     var r1 = S.el('div', 'en-region', null, { left: R1.x, top: REG.y, width: R1.w, height: 238 });
     r1.appendChild(S.el('div', 'en-region-k', E.dataLabel));
     n.method = r1.appendChild(S.el('div', 'en-method ts-hide', E.method));
