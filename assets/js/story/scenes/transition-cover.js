@@ -34,7 +34,9 @@ SceneDirector.register('transition-cover', function(container, manifest, reduced
   function start() {
     stop();
     if (still() || !done) return;
-    timer = setInterval(function() { show((current + 1) % SLIDES.length); }, C.every || 4500);
+    // The rotation follows the pace too: twice as long between captures at the calm pace
+    var f = SceneDirector.timeFactor ? SceneDirector.timeFactor() : 1;
+    timer = setInterval(function() { show((current + 1) % SLIDES.length); }, (C.every || 4500) * f);
   }
 
   function build() {

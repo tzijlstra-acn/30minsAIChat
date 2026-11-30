@@ -139,14 +139,15 @@
   var KEYS = [
     ['Right / Left, Page Down / Up', 'Next or previous screen (works with a clicker)'],
     ['Space', 'Advance the scene; at its end, the next screen'],
-    ['W', 'Go to Enter NFR Workspace (screen 08)'],
+    ['W', 'Go to Enter NFR Workspace (screen 09)'],
     ['L', 'Open the live NFR Workspace'],
     ['F', 'Product walkthrough: the five acts, captured from the live product'],
     ['A', 'Appendix index'],
-    ['1 to 4', 'Appendix module: value, control, data, platform'],
+    ['1 to 4', 'Appendix domain: data, control, value, delivery'],
     ['M', 'Back to the main story'],
     ['R', 'Replay the current screen'],
     ['S', 'Safe mode on or off: final states, no animation'],
+    ['C', 'Calm pace on or off: animations at half speed (the default), or at full speed'],
     ['Escape', 'Close the open panel, or go back one level'],
     ['0', 'Reset everything and return to the cover'],
     ['G', 'Agenda'],
@@ -181,6 +182,22 @@
     if (typeof showToast === 'function') showToast(on ? 'Safe mode on: final states, no animation' : 'Safe mode off');
   }
 
+  // ── Calm pace ──
+  function syncPaceButton() {
+    var b = document.getElementById('paceBtn');
+    if (!b || !window.SceneDirector || !SceneDirector.isCalm) return;
+    var on = SceneDirector.isCalm();
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('is-on', on);
+    b.title = on ? 'Calm pace: animations at half speed (C for full speed)' : 'Full speed (C for the calm pace)';
+  }
+  function togglePace() {
+    if (!window.SceneDirector || !SceneDirector.setPace) return;
+    var on = SceneDirector.setPace(!SceneDirector.isCalm());
+    syncPaceButton();
+    if (typeof showToast === 'function') showToast(on ? 'Calm pace: animations at half speed' : 'Full speed: animations at normal pace');
+  }
+
   // ── Reset everything ──
   function resetAll() {
     if (isOpen(_keys)) closeOverlay(_keys);
@@ -213,6 +230,7 @@
     if (k === '1' || k === '2' || k === '3' || k === '4') { e.preventDefault(); if (window.AppendixNav) AppendixNav.module(k); return true; }
     if (k === '0') { e.preventDefault(); resetAll(); return true; }
     if (lower === 's') { e.preventDefault(); toggleSafe(); return true; }
+    if (lower === 'c') { e.preventDefault(); togglePace(); return true; }
     // On the captured fallback the arrows and the clicker step through the captures
     if (sec && sec.id === FALLBACK && window.SceneDirector) {
       if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); SceneDirector.advance(); return true; }
@@ -239,6 +257,8 @@
   }
 
   function init() {
+    var paceBtn = document.getElementById('paceBtn');
+    if (paceBtn) paceBtn.addEventListener('click', togglePace);
     var safeBtn = document.getElementById('safeModeBtn');
     if (safeBtn) safeBtn.addEventListener('click', toggleSafe);
     var keysBtn = document.getElementById('keysBtn');
@@ -260,12 +280,13 @@
         || b.classList.contains('ew-open') || b.classList.contains('ew-fallback') || b.classList.contains('lf-tab') || b.classList.contains('en-run') || b.classList.contains('pa-person') || b.classList.contains('pa-tpl') || b.classList.contains('ts-apx-link') || b.classList.contains('landing-chapter') || b.classList.contains('divider-door')) b.blur();
     }, true);
     syncSafeButton();
+    syncPaceButton();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   window.PresenterControls = {
     handleKey: handleKey, onScreen: onScreen, returnToStory: returnToStory,
-    toggleKeys: toggleKeys, toggleSafe: toggleSafe, resetAll: resetAll,
+    toggleKeys: toggleKeys, toggleSafe: toggleSafe, togglePace: togglePace, resetAll: resetAll,
     openLive: openLive, liveUrl: liveUrl,
     STORY_RETURN: STORY_RETURN, WORKSPACE_ENTRY: WORKSPACE_ENTRY, FALLBACK: FALLBACK
   };

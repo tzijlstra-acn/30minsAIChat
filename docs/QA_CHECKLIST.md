@@ -1,17 +1,17 @@
-# NFR Workspace pitch: QA checklist (release v48, presentable by any consultant v10)
+# NFR Workspace pitch: QA checklist (release v49, presentable by any consultant v10)
 
-Status as of 2026-11-27 on branch `feat/pitch-v8` (v9 work continues on it). The product side is checked in `nfr-workos` (`docs/DEMO_READINESS_AUDIT.md`, branch `feat/demo-readiness-v6`). "Automated" names the Playwright test or audit that covers an item.
+Status as of 2026-11-30 on branch `feat/pitch-v8` (v9 work continues on it). The product side is checked in `nfr-workos` (`docs/DEMO_READINESS_AUDIT.md`, branch `feat/demo-readiness-v6`). "Automated" names the Playwright test or audit that covers an item.
 
 ```
 npm run build:public && node scripts/build.js scan-repo
 npx playwright test --project=chromium --project=1366x768 --project=1440x900 --project=1920x1080 --project=1024x768
 npm run audit:all && python scripts/check-emdash.py && python scripts/lint-copy.py
 node scripts/serve.js 8190 dist     # then, against the public build:
-node scripts/visual-qa.js 8190 artifacts/visual-qa/v48
+node scripts/visual-qa.js 8190 artifacts/visual-qa/v49
 node scripts/export-fallback.js 8190
 ```
 
-Last full run: 350 passed, 0 failed on the five desktop projects (v48; see the release note at the end).
+Last full run: 354 passed, 0 failed on the five desktop projects (v49; see the release note at the end).
 
 ## 1. Meeting-survival tests (v7 plan)
 
@@ -76,6 +76,8 @@ Claim statuses: *Shown in the live product*, *Target design*, *Illustrative, syn
 - Claim review of the internal credentials (engagement lead) and of the indicative commercials (deal team, legal).
 
 ## Release note
+
+v49 (`v49-9cbe957`), 2026-11-30: calm pace by default, every animation on the slides at half speed (timelines, CSS transitions and keyframe animations, the cover rotation); C, the gauge button or `?pace=normal` switches to full speed, remembered for the session; the doorway (09) keeps full speed. Desktop matrix 354 passed, 0 failed (two earlier runs each had one different timeout under parallel load, one in a reduced-motion test; both passed in isolation; the per-frame rate sweep was then replaced by an event-driven one and the third run was clean). Audits, dash check, copy lint and term scan pass; both editions build. Against the public build: visual QA 49 screenshots at each of four sizes, 0 console errors; PDF fallback 52 pages, 0 console errors. Internal PDF 56 pages, 0 console errors, in internal/fallback/.
 
 v48 (`v48-0267fa4`), 2026-11-27: the appendix opens with its own divider (four doors, one per domain, ranges from the data; not counted as a screen, Escape returns to the story); claims audit across the core, the appendix and the guide, recorded in `docs/CLAIMS_AUDIT.md`, with the softened phrases pinned in the tests; thin block dividers on 03, 04, 05, 08 and 11. Desktop matrix 350 passed, 0 failed. Audits, dash check, copy lint and term scan pass; both editions build. Against the public build: visual QA 49 screenshots at each of four sizes, 0 console errors; PDF fallback 52 pages, 0 console errors. Internal PDF 56 pages, 0 console errors, in internal/fallback/.
 

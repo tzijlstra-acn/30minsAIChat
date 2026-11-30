@@ -531,3 +531,6 @@ section#ch-appendix { background: radial-gradient(ellipse 55% 75% at 12% 50%, rg
 .ts-label.ts-rule { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
 .ts-label.ts-rule::after { content: ''; flex: 1 1 auto; min-width: 24px; height: 1px; background: currentColor; opacity: .32; }
 .en-vrule { position: absolute; background: var(--ts-c, var(--border-1)); opacity: .3; }
+
+/* v24 calm pace: the default, so its button stays quiet when on (accent icon, no fill) */
+#paceBtn.is-on { background: transparent; color: var(--accent); border-color: var(--border-1); }

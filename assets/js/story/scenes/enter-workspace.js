@@ -90,7 +90,8 @@ SceneDirector.register('enter-workspace', function(container, manifest, reduced)
     steps.push({ delay: 520 + i * 380, run: function() { if (i > 0) loaded(i - 1); S.on(n.st[i]); if (i === E.statuses.length - 1) loaded(i); } });
   });
   steps.sort(function(a, b) { return a.delay - b.delay; });
-  var tl = createTimeline(steps);
+  // The doorway to the live product keeps full speed at every pace: it should not keep the room waiting
+  var tl = createTimeline(steps, { pace: 'normal' });
 
   return {
     play: function() { build(); cv.setStatic(false); tl.play(); },

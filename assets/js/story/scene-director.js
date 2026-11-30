@@ -23,6 +23,37 @@ var SceneDirector = (function() {
   function _isReduced() { return _mq.matches || _safe; }
   if (_safe) document.documentElement.classList.add('safe-mode');
 
+  // v3 pace: calm (the default) plays every animation on the slides at half speed;
+  // normal plays them at full speed. ?pace=calm or ?pace=normal in the address wins,
+  // then the presenter toggle (C, or the nav button), remembered for the session.
+  var CALM_FACTOR = 2;
+  var _calm = _readCalm();
+  function _readCalm() {
+    var m = /[?&]pace=(calm|normal)(&|$)/.exec(window.location.search);
+    if (m) return m[1] === 'calm';
+    try { return sessionStorage.getItem('nfr_pace') !== 'normal'; } catch (e) { return true; }
+  }
+  // How much longer each animation takes: 2 at the calm pace, 1 at normal or without motion
+  function _timeFactor() { return _calm && !_isReduced() ? CALM_FACTOR : 1; }
+  document.documentElement.classList.toggle('pace-calm', _calm);
+
+  // CSS transitions and keyframe animations on the slides follow the pace: each one
+  // plays at 1 / factor of its rate, delays included. A slide marked data-pace="normal"
+  // (the doorway to the live product) keeps full speed.
+  function _rateIn(section) { return section && section.getAttribute('data-pace') === 'normal' ? 1 : 1 / _timeFactor(); }
+  function _setRates(list, rate) { list.forEach(function(a) { if (a.playbackRate !== rate) a.playbackRate = rate; }); }
+  function _slideOf(t) { return t && t.closest && t.getAnimations ? t.closest('section[data-slide]') : null; }
+  function _paceSlide(sec) { if (sec && sec.getAnimations) _setRates(sec.getAnimations({ subtree: true }), _rateIn(sec)); }
+  // A new transition: set its rate from the start, delay included
+  document.addEventListener('transitionrun', function(e) {
+    var sec = _slideOf(e.target);
+    if (sec) _setRates(e.target.getAnimations(), _rateIn(sec));
+  }, true);
+  // A keyframe animation only reports once its delay is over, so the first one to start on
+  // a slide brings the whole slide to its rate, siblings still waiting out a delay included
+  document.addEventListener('animationstart', function(e) { _paceSlide(_slideOf(e.target)); }, true);
+  function _currentSlide() { return typeof sections !== 'undefined' && typeof current !== 'undefined' ? sections[current] : null; }
+
   // Pause/resume on visibility change (no background animation on inactive tabs)
   document.addEventListener('visibilitychange', function() {
     if (!_current) return;
@@ -220,17 +251,34 @@ var SceneDirector = (function() {
 
   function isReduced() { return _isReduced(); }
   function isSafe() { return _safe; }
+  function isCalm() { return _calm; }
+  function timeFactor() { return _timeFactor(); }
+
+  // Re-render the current screen, for example in a new mode or at a new pace
+  function _reenter() {
+    if (!_current) return;
+    var sec = document.querySelector('section[data-scene="' + _current.sceneId + '"]');
+    var entry = _current.manifest;
+    if (sec) enter(sec, entry);
+  }
+
+  // Switch the pace and replay the current screen at it
+  function setPace(calm) {
+    _calm = !!calm;
+    try { sessionStorage.setItem('nfr_pace', _calm ? 'calm' : 'normal'); } catch (e) {}
+    document.documentElement.classList.toggle('pace-calm', _calm);
+    if (!_isReduced()) _reenter();
+    // Loops already running on the current slide (a divider, a spinner) take the new rate too
+    _paceSlide(_currentSlide());
+    return _calm;
+  }
 
   // Switch safe mode and re-render the current screen in its new mode
   function setSafe(on) {
     _safe = !!on;
     try { sessionStorage.setItem('nfr_safe_mode', _safe ? '1' : '0'); } catch (e) {}
     document.documentElement.classList.toggle('safe-mode', _safe);
-    if (_current) {
-      var sec = document.querySelector('section[data-scene="' + _current.sceneId + '"]');
-      var entry = _current.manifest;
-      if (sec) enter(sec, entry);
-    }
+    _reenter();
     return _safe;
   }
 
@@ -238,7 +286,8 @@ var SceneDirector = (function() {
     register: register, enter: enter, cancel: cancel,
     replay: replay, togglePause: togglePause, finish: finish,
     hasScene: hasScene, getState: getState,
-    advance: advance, key: key, isReduced: isReduced, isSafe: isSafe, setSafe: setSafe
+    advance: advance, key: key, isReduced: isReduced, isSafe: isSafe, setSafe: setSafe,
+    isCalm: isCalm, timeFactor: timeFactor, setPace: setPace
   };
 }());
 
@@ -247,8 +296,8 @@ var SceneDirector = (function() {
 // renderError, renderStatic, getAccessibleSummary.
 // All are optional except play/finish/destroy -- SceneDirector calls only what exists.
 // mount() is implicit: the factory call itself is mount. renderError(err) replaces renderFallback.
-function createTimeline(steps) {
-  // steps: array of { delay: ms, run: function }
+function createTimeline(steps, opts) {
+  // steps: array of { delay: ms, run: function }; opts.pace 'normal' keeps full speed
   // Checkpointed: pause records elapsed time and which steps have run; resume
   // schedules only the remaining steps, offset by the time already played.
   var timers = [];
@@ -256,6 +305,13 @@ function createTimeline(steps) {
   var _startedAt = 0;   // wall-clock start of the running segment, 0 when not running
   var _elapsed = 0;     // timeline ms played before the running segment
   var _ran = [];        // _ran[i] is true once step i has run
+  // The pace this run plays at: each step's delay is stretched by it (2 at the calm pace).
+  // Fixed per run, so pause and resume stay consistent; elapsed time is wall-clock.
+  function _paceNow() {
+    if (opts && opts.pace === 'normal') return 1;
+    return (typeof SceneDirector !== 'undefined' && SceneDirector.timeFactor) ? SceneDirector.timeFactor() : 1;
+  }
+  var _f = _paceNow();
 
   function _runStep(i) {
     if (finished || _ran[i]) return;
@@ -267,12 +323,13 @@ function createTimeline(steps) {
     _startedAt = Date.now();
     steps.forEach(function(step, i) {
       if (_ran[i]) return;
-      timers.push(setTimeout(function() { _runStep(i); }, Math.max(0, step.delay - fromMs)));
+      timers.push(setTimeout(function() { _runStep(i); }, Math.max(0, step.delay * _f - fromMs)));
     });
   }
 
   function play() {
     reset();
+    _f = _paceNow();
     _schedule(0);
   }
 
@@ -295,7 +352,7 @@ function createTimeline(steps) {
     steps.forEach(function(step, i) {
       if (step.delay <= targetMs) _runStep(i);
     });
-    _elapsed = targetMs;
+    _elapsed = targetMs * _f;
   }
 
   function reset() {

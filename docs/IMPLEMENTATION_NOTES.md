@@ -297,3 +297,12 @@ From the owner's review: no core screen after Enter NFR Workspace; the screens a
 | Appendix divider | New `ch-appendix` before the index (`data-route="divider"`, `data-kind="appendix-divider"`, chapter id `reference`): four doors, one per domain, each opening its first page; the door ranges come from `NFR_APPENDIX` at runtime, so the internal edition shows its extra pages. Not a story chapter: `chapterDividers()` skips it, the counter says Appendix, Escape returns to the story |
 | Claims audit | Over-strong lines softened on the core, in four appendix pages and in the guide; the record is `docs/CLAIMS_AUDIT.md`. The softened phrases are pinned in the `AUDITED` list in `tests/workspace-story.spec.js` |
 | Thin block dividers | `.ts-label.ts-rule`: a band label with a hairline to the end of its row, on 03 (context), 04 (timeline), 08 (record views, record trail) and 11 (six months, what it aims to deliver). On 05, `.en-vrule` thin rules split the engine's three regions |
+
+## 24. v24 changes (calm pace; release v49)
+
+| Change | Detail |
+|---|---|
+| Calm pace | The default: every animation on the slides runs at half speed. `SceneDirector.timeFactor()` is 2 at the calm pace (1 at full speed, and 1 with reduced motion or safe mode). `createTimeline` stretches each step's delay by it, fixed per run so pause, resume and seek stay consistent. CSS transitions and keyframe animations inside `section[data-slide]` get `playbackRate = 1 / factor`: each transition from `transitionrun`; the first keyframe animation to start on a slide brings the whole slide to its rate, siblings still in their delay included; switching the pace re-rates the current slide (loops already running). Event-driven: no per-frame work. The cover rotation interval doubles too |
+| Switch | C, the gauge button in the bar (`#paceBtn`, aria-pressed), or `?pace=normal` / `?pace=calm` in the address (wins over the session). Remembered in `sessionStorage` (`nfr_pace`); switching replays the current screen at the new pace |
+| Exception | The doorway (09, `data-pace="normal"`, `createTimeline(steps, { pace: 'normal' })`) keeps full speed: the hand-off to the live product stays under three seconds |
+| Tests | The `Calm pace` block checks the default, the half-rate transitions on a scene and a divider, the switch, the session and address, the doorway, and reduced motion. The full-motion test scales the manifest durations (full speed) by the page's factor |

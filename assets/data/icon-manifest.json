@@ -120,6 +120,7 @@
     { "name": "message-circle",      "class": "ti-message-circle",       "semantic": "assist" },
     { "name": "player-skip-forward", "class": "ti-player-skip-forward",  "semantic": "presenter" },
     { "name": "player-stop",         "class": "ti-player-stop",          "semantic": "presenter" },
+    { "name": "gauge",               "class": "ti-gauge",                "semantic": "presenter" },
     { "name": "refresh",             "class": "ti-refresh",              "semantic": "presenter" },
     { "name": "search",              "class": "ti-search",               "semantic": "ui" },
     { "name": "send",                "class": "ti-send",                 "semantic": "ui" },

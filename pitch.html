@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="nfr-build" content="v48-0267fa4">
+<meta name="nfr-build" content="v49-9cbe957">
 <title>NFR Workspace: the future of NFR, coordinated</title>
 <script>if(sessionStorage.getItem('pitch_auth')!=='1'){location.replace('index.html');}</script>
-<script>window.NFR_BUILD={release:'v48',commit:'0267fa4',builtAt:'2026-11-27T00:00:00Z'};</script>
+<script>window.NFR_BUILD={release:'v49',commit:'9cbe957',builtAt:'2026-11-30T00:00:00Z'};</script>
 <link rel="stylesheet" href="./assets/vendor/fonts/fonts.css">
 <link rel="stylesheet" href="./assets/vendor/tabler-icons/tabler-icons.css">
-<link rel="stylesheet" href="./assets/css/pitch.css?v=0267fa4">
-<link rel="stylesheet" href="./assets/css/scenes.css?v=0267fa4">
-<link rel="stylesheet" href="./assets/css/knowledge-graph.css?v=0267fa4">
-<link rel="stylesheet" href="./assets/css/connectors.css?v=0267fa4">
-<link rel="stylesheet" href="./assets/css/workspace.css?v=0267fa4">
-<link rel="stylesheet" href="./assets/css/story-v7.css?v=0267fa4">
-<link rel="stylesheet" href="./assets/css/story-v9.css?v=0267fa4">
-<link rel="stylesheet" href="./assets/css/appendix-v7.css?v=0267fa4">
-<link rel="stylesheet" href="./assets/css/appendix.css?v=0267fa4">
-<link rel="stylesheet" media="print" href="./assets/css/print.css?v=0267fa4">
+<link rel="stylesheet" href="./assets/css/pitch.css?v=9cbe957">
+<link rel="stylesheet" href="./assets/css/scenes.css?v=9cbe957">
+<link rel="stylesheet" href="./assets/css/knowledge-graph.css?v=9cbe957">
+<link rel="stylesheet" href="./assets/css/connectors.css?v=9cbe957">
+<link rel="stylesheet" href="./assets/css/workspace.css?v=9cbe957">
+<link rel="stylesheet" href="./assets/css/story-v7.css?v=9cbe957">
+<link rel="stylesheet" href="./assets/css/story-v9.css?v=9cbe957">
+<link rel="stylesheet" href="./assets/css/appendix-v7.css?v=9cbe957">
+<link rel="stylesheet" href="./assets/css/appendix.css?v=9cbe957">
+<link rel="stylesheet" media="print" href="./assets/css/print.css?v=9cbe957">
 </head>
 <body>
 <div id="iconSpriteMountPoint" aria-hidden="true" style="display:none">
@@ -49,6 +49,7 @@
     <button class="nav-icon-btn" onclick="openAgenda()" title="Agenda (G)"><i class="ti ti-list"></i></button>
     <a class="nav-icon-btn" href="mailto:thomas.zijlstra@accenture.com?subject=NFR AI: next steps" title="Contact" style="text-decoration:none"><i class="ti ti-mail"></i></a>
     <button class="nav-icon-btn" id="keysBtn" title="Presenter keys (?)" aria-label="Presenter keys"><i class="ti ti-keyboard"></i></button>
+    <button class="nav-icon-btn" id="paceBtn" title="Calm pace: animations at half speed (C for full speed)" aria-label="Calm pace" aria-pressed="true"><i class="ti ti-gauge"></i></button>
     <button class="nav-icon-btn" id="safeModeBtn" title="Safe mode: final states, no animation" aria-label="Safe mode" aria-pressed="false"><i class="ti ti-player-stop"></i></button>
     <button class="nav-icon-btn" id="sceneReplayBtn" onclick="if(typeof SceneDirector!=='undefined')SceneDirector.replay();" title="Replay or reset the screen (R)"><i class="ti ti-player-skip-back"></i></button>
     <button class="nav-icon-btn" id="scenePauseBtn" title="Pause or resume the animation"><i class="ti ti-player-pause"></i></button>
@@ -262,7 +263,7 @@
 </section>
 
 <!-- 09 · THE WORKSPACE: ENTER NFR WORKSPACE, then the live product; next steps follow -->
-<section id="enter-workspace" data-slide data-route="core" data-scene="enter-workspace" data-chapter-id="workspace" data-chapter-title="THE WORKSPACE" data-nav-title="Enter NFR Workspace">
+<section id="enter-workspace" data-slide data-route="core" data-scene="enter-workspace" data-pace="normal" data-chapter-id="workspace" data-chapter-title="THE WORKSPACE" data-nav-title="Enter NFR Workspace">
   <div class="inner scene-screen">
     <div class="screen-hdr">
       <div class="screen-hdr-row"><div class="sec-tag">THE WORKSPACE &middot; 09</div></div>
@@ -577,49 +578,49 @@
 <script src="./assets/vendor/d3-sankey/d3-sankey.min.js"></script>
 <script src="./assets/vendor/motion/motion.js"></script>
 <script src="./assets/vendor/elkjs/elk.bundled.js"></script>
-<script src="./assets/js/icon-registry.js?v=0267fa4"></script>
-<script src="./assets/js/solutions.js?v=0267fa4"></script>
-<script src="./assets/js/content.js?v=0267fa4"></script>
-<script src="./assets/js/state.js?v=0267fa4"></script>
-<script src="./assets/js/store.js?v=0267fa4"></script>
-<script src="./assets/js/selectors.js?v=0267fa4"></script>
-<script src="./assets/js/components.js?v=0267fa4"></script>
-<script src="./assets/js/visuals.js?v=0267fa4"></script>
-<script src="./assets/js/navigation.js?v=0267fa4"></script>
-<script src="./assets/js/edge-rail.js?v=0267fa4"></script>
-<script src="./assets/js/knowledge-graph.js?v=0267fa4"></script>
-<script src="./assets/js/visual-system/geometry.js?v=0267fa4"></script>
-<script src="./assets/js/visual-system/ports.js?v=0267fa4"></script>
-<script src="./assets/js/visual-system/connector-routing.js?v=0267fa4"></script>
-<script src="./assets/js/visual-system/connector-engine.js?v=0267fa4"></script>
-<script src="./assets/js/visual-system/connector-debug.js?v=0267fa4"></script>
-<script src="./assets/js/story/scene-director.js?v=0267fa4"></script>
-<script src="./assets/js/story/visual-grammar.js?v=0267fa4"></script>
-<script src="./assets/js/story/composition-linter.js?v=0267fa4"></script>
-<script src="./assets/data/appendix-modules.js?v=0267fa4"></script>
-<script src="./assets/js/story/unit-economics.js?v=0267fa4"></script>
-<script src="./assets/js/story/appendix-modules.js?v=0267fa4"></script>
-<script src="./assets/data/live-captures.js?v=0267fa4"></script>
-<script src="./assets/js/story/presenter-controls.js?v=0267fa4"></script>
-<script src="./assets/data/tprm-case.js?v=0267fa4"></script>
-<script src="./assets/data/workspace-demo.js?v=0267fa4"></script>
-<script src="./assets/data/business-case.js?v=0267fa4"></script>
-<script src="./assets/js/story/roi-model.js?v=0267fa4"></script>
-<script src="./assets/js/story/business-case-state.js?v=0267fa4"></script>
-<script src="./assets/js/story/scenes/transition-cover.js?v=0267fa4"></script>
-<script src="./assets/js/story/scenes/work-arrives.js?v=0267fa4"></script>
-<script src="./assets/js/story/scenes/chain-drift.js?v=0267fa4"></script>
-<script src="./assets/js/story/scenes/assistance-here.js?v=0267fa4"></script>
-<script src="./assets/js/story/scenes/engine-run.js?v=0267fa4"></script>
-<script src="./assets/js/story/scenes/four-ways.js?v=0267fa4"></script>
-<script src="./assets/js/story/scenes/security.js?v=0267fa4"></script>
-<script src="./assets/js/story/scenes/profiles-access.js?v=0267fa4"></script>
-<script src="./assets/js/story/scenes/six-months.js?v=0267fa4"></script>
-<script src="./assets/js/story/scenes/next-decision.js?v=0267fa4"></script>
-<script src="./assets/js/story/scenes/three-layers.js?v=0267fa4"></script>
-<script src="./assets/js/story/scenes/enter-workspace.js?v=0267fa4"></script>
-<script src="./assets/js/story/scenes/live-fallback.js?v=0267fa4"></script>
-<script src="./assets/js/app.js?v=0267fa4"></script>
+<script src="./assets/js/icon-registry.js?v=9cbe957"></script>
+<script src="./assets/js/solutions.js?v=9cbe957"></script>
+<script src="./assets/js/content.js?v=9cbe957"></script>
+<script src="./assets/js/state.js?v=9cbe957"></script>
+<script src="./assets/js/store.js?v=9cbe957"></script>
+<script src="./assets/js/selectors.js?v=9cbe957"></script>
+<script src="./assets/js/components.js?v=9cbe957"></script>
+<script src="./assets/js/visuals.js?v=9cbe957"></script>
+<script src="./assets/js/navigation.js?v=9cbe957"></script>
+<script src="./assets/js/edge-rail.js?v=9cbe957"></script>
+<script src="./assets/js/knowledge-graph.js?v=9cbe957"></script>
+<script src="./assets/js/visual-system/geometry.js?v=9cbe957"></script>
+<script src="./assets/js/visual-system/ports.js?v=9cbe957"></script>
+<script src="./assets/js/visual-system/connector-routing.js?v=9cbe957"></script>
+<script src="./assets/js/visual-system/connector-engine.js?v=9cbe957"></script>
+<script src="./assets/js/visual-system/connector-debug.js?v=9cbe957"></script>
+<script src="./assets/js/story/scene-director.js?v=9cbe957"></script>
+<script src="./assets/js/story/visual-grammar.js?v=9cbe957"></script>
+<script src="./assets/js/story/composition-linter.js?v=9cbe957"></script>
+<script src="./assets/data/appendix-modules.js?v=9cbe957"></script>
+<script src="./assets/js/story/unit-economics.js?v=9cbe957"></script>
+<script src="./assets/js/story/appendix-modules.js?v=9cbe957"></script>
+<script src="./assets/data/live-captures.js?v=9cbe957"></script>
+<script src="./assets/js/story/presenter-controls.js?v=9cbe957"></script>
+<script src="./assets/data/tprm-case.js?v=9cbe957"></script>
+<script src="./assets/data/workspace-demo.js?v=9cbe957"></script>
+<script src="./assets/data/business-case.js?v=9cbe957"></script>
+<script src="./assets/js/story/roi-model.js?v=9cbe957"></script>
+<script src="./assets/js/story/business-case-state.js?v=9cbe957"></script>
+<script src="./assets/js/story/scenes/transition-cover.js?v=9cbe957"></script>
+<script src="./assets/js/story/scenes/work-arrives.js?v=9cbe957"></script>
+<script src="./assets/js/story/scenes/chain-drift.js?v=9cbe957"></script>
+<script src="./assets/js/story/scenes/assistance-here.js?v=9cbe957"></script>
+<script src="./assets/js/story/scenes/engine-run.js?v=9cbe957"></script>
+<script src="./assets/js/story/scenes/four-ways.js?v=9cbe957"></script>
+<script src="./assets/js/story/scenes/security.js?v=9cbe957"></script>
+<script src="./assets/js/story/scenes/profiles-access.js?v=9cbe957"></script>
+<script src="./assets/js/story/scenes/six-months.js?v=9cbe957"></script>
+<script src="./assets/js/story/scenes/next-decision.js?v=9cbe957"></script>
+<script src="./assets/js/story/scenes/three-layers.js?v=9cbe957"></script>
+<script src="./assets/js/story/scenes/enter-workspace.js?v=9cbe957"></script>
+<script src="./assets/js/story/scenes/live-fallback.js?v=9cbe957"></script>
+<script src="./assets/js/app.js?v=9cbe957"></script>
 </body>
 </html>
 

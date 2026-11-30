@@ -102,7 +102,7 @@ test.describe('Scene contract', () => {
 
   test('manifest titles match the screen titles, within word limits', async ({ page }) => {
     const m = JSON.parse(read('assets/data/story-manifest.json'));
-    expect(m.version).toBe('48');
+    expect(m.version).toBe('49');
     expect(m.screens.filter((s) => s.route === 'core').map((s) => s.id)).toEqual(CORE);
     await open(page);
     for (const s of m.screens) {
@@ -149,13 +149,15 @@ test.describe('Playback', () => {
   });
 
   test('full motion: every scene plays to completion and dispatches scene:complete', async ({ page }) => {
-    test.setTimeout(240000);
+    test.setTimeout(420000);
     const m = JSON.parse(read('assets/data/story-manifest.json'));
     await open(page);
+    // The manifest durations are at full speed; the calm pace (the default) doubles them
+    const f = await page.evaluate(() => SceneDirector.timeFactor());
     for (const s of m.screens) {
       const started = Date.now();
-      await enter(page, s.id, s.durationMs + 6000);
-      expect(Date.now() - started, s.id + ' completed suspiciously fast').toBeGreaterThan(Math.min(2000, s.durationMs / 3));
+      await enter(page, s.id, s.durationMs * f + 6000);
+      expect(Date.now() - started, s.id + ' completed suspiciously fast').toBeGreaterThan(Math.min(2000, s.durationMs * f / 3));
     }
   });
 
@@ -169,7 +171,79 @@ test.describe('Playback', () => {
     await page.waitForTimeout(1800);
     expect(await page.evaluate(() => document.querySelectorAll('#chain-drift .ts-on').length)).toBe(shown);
     await page.evaluate(() => SceneDirector.togglePause());
-    await page.waitForFunction(() => SceneDirector.getState() === 'complete', null, { timeout: 12000 });
+    await page.waitForFunction(() => SceneDirector.getState() === 'complete', null, { timeout: 24000 });
+  });
+});
+
+// ── PACE ──
+test.describe('Calm pace', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  // Plays a one-step timeline and reports whether the step has run at 600 ms and at 1000 ms
+  const probe = (page) => page.evaluate(() => new Promise((done) => {
+    let ran = false;
+    const tl = createTimeline([{ delay: 400, run: () => { ran = true; } }]);
+    const out = {};
+    tl.play();
+    setTimeout(() => { out.at600 = ran; }, 600);
+    setTimeout(() => { out.at1000 = ran; tl.destroy(); done(out); }, 1000);
+  }));
+  // Sampled two frames on, once the start hook and the per-frame sweep have run
+  const rates = (page, id) => page.evaluate((sid) => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() =>
+    done([...new Set(document.getElementById(sid).getAnimations({ subtree: true }).map((a) => a.playbackRate))])))), id);
+
+  test('calm is the default: timelines take twice as long and transitions on the slides play at half rate', async ({ page }) => {
+    await open(page);
+    const r = await page.evaluate(() => ({ calm: SceneDirector.isCalm(), f: SceneDirector.timeFactor(), html: document.documentElement.classList.contains('pace-calm'),
+      pressed: document.getElementById('paceBtn').getAttribute('aria-pressed') }));
+    expect(r).toEqual({ calm: true, f: 2, html: true, pressed: 'true' });
+    expect(await probe(page)).toEqual({ at600: false, at1000: true });
+    await page.evaluate(() => document.getElementById('work-arrives').scrollIntoView({ behavior: 'instant' }));
+    await page.waitForFunction(() => sections[current].id === 'work-arrives' && document.getElementById('work-arrives').getAnimations({ subtree: true }).length > 0, null, { timeout: 8000 });
+    expect(await rates(page, 'work-arrives')).toEqual([0.5]);
+    // The divider animations follow it too, their delays included
+    await page.evaluate(() => document.getElementById('ch-answer').scrollIntoView({ behavior: 'instant' }));
+    await page.waitForFunction(() => sections[current].id === 'ch-answer' && document.getElementById('ch-answer').getAnimations({ subtree: true }).length > 0, null, { timeout: 8000 });
+    expect(await rates(page, 'ch-answer')).toEqual([0.5]);
+  });
+
+  test('the doorway to the live product keeps full speed at the calm pace', async ({ page }) => {
+    await open(page);
+    const t0 = Date.now();
+    await page.evaluate(() => document.getElementById('enter-workspace').scrollIntoView({ behavior: 'instant' }));
+    await page.waitForFunction(() => sections[current].id === 'enter-workspace' && SceneDirector.getState() === 'complete', null, { timeout: 8000 });
+    expect(Date.now() - t0).toBeLessThan(5000);
+    expect(await page.evaluate(() => SceneDirector.isCalm())).toBe(true);
+  });
+
+  test('C switches to full speed and back, the choice holds for the session, and the address can set it', async ({ page }) => {
+    await open(page);
+    await page.keyboard.press('c');
+    expect(await page.evaluate(() => [SceneDirector.isCalm(), SceneDirector.timeFactor(), document.getElementById('paceBtn').getAttribute('aria-pressed')])).toEqual([false, 1, 'false']);
+    expect(await probe(page)).toEqual({ at600: true, at1000: true });
+    await page.evaluate(() => document.getElementById('work-arrives').scrollIntoView({ behavior: 'instant' }));
+    await page.waitForFunction(() => sections[current].id === 'work-arrives' && document.getElementById('work-arrives').getAnimations({ subtree: true }).length > 0, null, { timeout: 8000 });
+    expect(await rates(page, 'work-arrives')).toEqual([1]);
+    // It holds across a reload in the same session
+    await page.reload();
+    await page.waitForFunction(() => typeof SceneDirector !== 'undefined');
+    expect(await page.evaluate(() => SceneDirector.isCalm())).toBe(false);
+    // The nav button switches it back
+    await page.locator('#paceBtn').click();
+    expect(await page.evaluate(() => SceneDirector.isCalm())).toBe(true);
+    // The address wins over the session
+    await page.goto('/pitch.html?pace=normal');
+    await page.waitForFunction(() => typeof SceneDirector !== 'undefined');
+    expect(await page.evaluate(() => SceneDirector.timeFactor())).toBe(1);
+  });
+
+  test('with reduced motion or in safe mode the pace does not matter: screens show their final state', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page);
+    expect(await page.evaluate(() => [SceneDirector.isCalm(), SceneDirector.timeFactor()])).toEqual([true, 1]);
+    const t0 = Date.now();
+    await enter(page, 'engine-run');
+    expect(Date.now() - t0).toBeLessThan(5000);
   });
 });
 

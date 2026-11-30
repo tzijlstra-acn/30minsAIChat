@@ -45,7 +45,9 @@ Print this. One point per screen, one sentence to say, the key to press. The det
 | 12 | The decision at month six | "On the evidence: which NFR teams come next, and who runs it, managed by Accenture or in-house." | Space |
 | After | Questions, then the ask | Open the appendix page the buyer asks about (A, then the domain). Close with the ask: one role, one decision, one process to measure. | A, 1 to 4 |
 
-Also useful: A (appendix index), 1 to 4 (appendix domains), M (back to the story), 0 (back to the cover), S (safe mode on a slow laptop).
+Also useful: A (appendix index), 1 to 4 (appendix domains), M (back to the story), 0 (back to the cover), S (safe mode on a slow laptop), C (calm pace on or off).
+
+**Pace.** The deck opens at the calm pace: every animation runs at half speed, so each screen builds slowly enough to talk over. The doorway (screen 09) keeps full speed, so the hand-off to the product stays quick. Short of time? Press C (or the gauge button in the bar) for full speed, or Space to finish a screen at once. The choice holds for the session; `?pace=normal` or `?pace=calm` in the address sets it too.
 
 **Dividers.** Each chapter opens with a divider: say its one line and press Space. Today's problem: "Why NFR questions outgrow the tools banks use today." The answer: "How a connected AI workflow resolves these issues", then read its three pairs, each problem from chapter 1 with its answer. The Workspace: "Each person gets their own Workspace. Then we open it." The appendix has its own divider after screen 12; it is not a chapter and does not count as a screen.
 
@@ -115,6 +117,7 @@ Do not try to show every appendix domain. Open one page when a buyer asks.
 | M | Back to the main story |
 | R | Replay the screen |
 | S | Safe mode on or off |
+| C | Calm pace on or off: animations at half speed (the default), or at full speed |
 | Escape | Close the open panel, or go back one level (page, index, story) |
 | 0 | Reset everything to the cover |
 | ? | Shows the keys |
@@ -165,7 +168,7 @@ Do not try to show every appendix domain. Open one page when a buyer asks.
 
 - **Remember:** the answer to today's problem is one integrated data layer: the related sources, within the person's access, worked by the latest AI. Show it through one worker. Maya, the third-party risk manager of screens 07 and 08, asks one question; the engine runs in seven steps and the answer lands on Maya's screen.
 - **Visual:** the question types itself into Maya's screen and Run is pressed. The engine flips out beneath and runs: understand (the approved method, six systems needed), check access (each system), read (live and cached, the records counted up to 15, each with its version), connect (the knowledge graph: Novalink and Ardent Cards on Basalt Cloud), calculate (rules score each service against the threshold; no model), explain (AI writes the why, each claim cited), record. Then the answer appears, with 15 sources cited.
-- **Action:** let it run once in full (about nine seconds). Space finishes it at once if you are short of time; Space again moves on. Run again replays it.
+- **Action:** let it run once in full (about eighteen seconds at the calm pace, nine at full speed). Space finishes it at once if you are short of time; Space again moves on. Run again replays it.
 - **Talk track (60 s):** "Here is one question, end to end. Maya asks which critical third-party services are deteriorating, and why. [Run.] First the engine understands the question: it matches an approved method, which says six systems are needed. Each of them checks Maya's access. Then it reads: live queries for the exact records, a dated index for documents, fifteen records in all, each with its version. The knowledge graph links them: two critical services run on one provider, Basalt Cloud. Rules calculate the scores against the threshold; no model guesses a number. Then AI writes the why, and each claim cites its source. Everything is recorded. And Maya has the answer: three services deteriorating, Novalink leading, two on one provider. Your sources integrated, the latest AI preparing it, and Maya deciding what to do."
 - **IT strategist asks:** "Where is access enforced, and what is cached?" **Answer:** "At the source, with the user's own entitlements, before anything reaches the AI. Structured records are queried live; documents and mail are indexed on change and carry their date and source (D3, D6)."
 - **IT strategist asks:** "How does it know which systems to call?" **Answer:** "A known question matches an approved, versioned method that lists its sources, its calculation and where it writes. A new question is planned by AI from the approved connectors only, and becomes a method once reviewed (D3, D5)."
